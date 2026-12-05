@@ -3,23 +3,41 @@
   "version": "1.0.2",
   "description": "A minimalist stylesheet for your HTML elements.",
   "main": "dist/simpleaura.css",
+  "style": "dist/simpleaura.css",
+  "unpkg": "dist/simpleaura.min.css",
+  "jsdelivr": "dist/simpleaura.min.css",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": "./dist/simpleaura.css",
+    "./dist/*": "./dist/*",
+    "./*.css": "./dist/*.css",
+    "./package.json": "./package.json"
+  },
   "license": "MIT",
   "author": "Cedrik Boudreau",
+  "homepage": "https://simpleaura.cedrik.dev/",
   "files": [
     "dist",
     "LICENSE.md"
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/cedriking/simpleaura.git"
+    "url": "git+https://github.com/cedriking/simpleaura.css.git"
   },
   "keywords": [
     "css",
     "stylesheet",
     "simpleaura",
-    "minimalist"
+    "minimalist",
+    "classless",
+    "css-framework",
+    "dark-mode"
   ],
   "scripts": {
+    "format:check": "prettier --check .",
+    "lint:css": "stylelint \"src/**/*.css\"",
     "build": "rimraf ./dist && npm run format && npm run buildDist && npm run copy && node ./comment.js",
     "buildDist": "postcss ./src/*.css -u autoprefixer -u cssnano --ext .min.css --no-map --dir ./dist",
     "buildDocs": "rimraf ./docs/css && npm run format && postcss ./src/*.css -u autoprefixer -u cssnano --ext .min.css --no-map --dir ./docs/css",
@@ -35,10 +53,12 @@
   "devDependencies": {
     "autoprefixer": "^10.4.14",
     "cssnano": "^6.0.1",
-    "postcss": "^8.4.27",
+    "postcss": "^8.4.29",
     "postcss-cli": "^10.1.0",
     "prettier": "^3.0.0",
     "prettier-plugin-css-order": "^2.2.0",
-    "rimraf": "^6.0.1"
+    "rimraf": "^6.0.1",
+    "stylelint": "^18.2.0",
+    "stylelint-config-recommended": "^19.1.0"
   }
 }

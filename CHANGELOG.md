@@ -20,6 +20,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Proper `name`, `short_name`, and colors in `site.webmanifest`.
 - `CHANGELOG.md` and a link to it from the README.
 - Missing `rimraf` dev dependency so `yarn build` works on a fresh clone.
+- GitHub Actions CI workflow that installs, checks formatting, builds the
+  distribution and demo CSS, and verifies generated files are committed.
+- `format:check` script for CI-friendly Prettier validation.
+- Stylelint with `stylelint-config-recommended` for static CSS validation.
+- Package metadata for publishers and CDNs: `style`, `unpkg`, `jsdelivr`,
+  `exports`, `sideEffects`, `homepage`, and a corrected repository URL.
 
 ### Changed
 
@@ -35,6 +41,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Updated `prettier-plugin-css-order` to a Prettier 3 compatible release.
 - Disabled sourcemap generation in the build scripts.
 - Updated the README demo link and documented `--button-base`.
+- Excluded generated `docs/css` from Prettier so `yarn build` no longer
+  reformats committed minified files.
+- Bumped PostCSS to 8.5.x to satisfy the `postcss-scss` peer dependency.
 
 ### Removed
 
