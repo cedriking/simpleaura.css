@@ -1,7 +1,7 @@
 const fileSizes = {
-  dark: 3.5,
-  light: 3.6,
-  simpleaura: 3.7,
+  dark: 2.4,
+  light: 2.4,
+  simpleaura: 2.6,
 }
 
 function changeTheme() {

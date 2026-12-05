@@ -4,6 +4,8 @@
  * if a system-wide theme preference is set on the user's device.
  */
 :root {
+  accent-color: var(--links);
+  color-scheme: light dark;
   --background-body: #efede6;
   --background: #dcd8cc;
   --background-alt: #ebe9e4;
@@ -20,15 +22,16 @@
   --button-hover: #736f69;
   --scrollbar-thumb: #aaa9a5;
   --scrollbar-thumb-hover: var(--button-hover);
-  --form-placeholder: #777672;
+  --form-placeholder: #5f5e58;
   --form-text: #292919;
   --variable: #5c8b32;
   --highlight: #ff0;
-  --select-arrow: url("data:image/svg+xml;charset=utf-8,%3C?xml version='1.0' encoding='utf-8'?%3E %3Csvg version='1.1' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' height='62.5' width='116.9' fill='%23161f27'%3E %3Cpath d='M115.3,1.6 C113.7,0 111.1,0 109.5,1.6 L58.5,52.7 L7.4,1.6 C5.8,0 3.2,0 1.6,1.6 C0,3.2 0,5.8 1.6,7.4 L55.5,61.3 C56.3,62.1 57.3,62.5 58.4,62.5 C59.4,62.5 60.5,62.1 61.3,61.3 L115.2,7.4 C116.9,5.8 116.9,3.2 115.3,1.6Z'/%3E %3C/svg%3E");
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23161f27'/%3E%3C/svg%3E");
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
+    color-scheme: dark;
     --background-body: #1e2024;
     --background: #18191d;
     --background-alt: #25262b;
@@ -49,17 +52,15 @@
     --form-text: #fff;
     --variable: #d941e2;
     --highlight: #efdb43;
-    --select-arrow: url("data:image/svg+xml;charset=utf-8,%3C?xml version='1.0' encoding='utf-8'?%3E %3Csvg version='1.1' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' height='62.5' width='116.9' fill='%23efefef'%3E %3Cpath d='M115.3,1.6 C113.7,0 111.1,0 109.5,1.6 L58.5,52.7 L7.4,1.6 C5.8,0 3.2,0 1.6,1.6 C0,3.2 0,5.8 1.6,7.4 L55.5,61.3 C56.3,62.1 57.3,62.5 58.4,62.5 C59.4,62.5 60.5,62.1 61.3,61.3 L115.2,7.4 C116.9,5.8 116.9,3.2 115.3,1.6Z'/%3E %3C/svg%3E");
+    --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23efefef'/%3E%3C/svg%3E");
   }
 }
-
 html {
   scrollbar-color: var(--scrollbar-thumb) var(--background-body);
   scrollbar-width: thin;
 }
 
 body {
-  word-wrap: break-word;
   margin: 20px auto;
   background: var(--background-body);
   padding: 0 10px;
@@ -69,108 +70,12 @@ body {
   font-family:
     system-ui,
     -apple-system,
-    BlinkMacSystemFont,
     "Segoe UI",
-    "Roboto",
-    "Oxygen",
-    "Ubuntu",
-    "Cantarell",
-    "Fira Sans",
-    "Droid Sans",
+    Roboto,
     "Helvetica Neue",
-    "Segoe UI Emoji",
-    "Apple Color Emoji",
-    "Noto Color Emoji",
+    Arial,
     sans-serif;
-  text-rendering: optimizeLegibility;
-}
-
-button {
-  transition:
-    background-color 0.1s linear,
-    border-color 0.1s linear,
-    color 0.1s linear,
-    box-shadow 0.1s linear,
-    transform 0.1s ease;
-  transition:
-    background-color var(--animation-duration) linear,
-    border-color var(--animation-duration) linear,
-    color var(--animation-duration) linear,
-    box-shadow var(--animation-duration) linear,
-    transform var(--animation-duration) ease;
-}
-
-input {
-  transition:
-    background-color 0.1s linear,
-    border-color 0.1s linear,
-    color 0.1s linear,
-    box-shadow 0.1s linear,
-    transform 0.1s ease;
-  transition:
-    background-color var(--animation-duration) linear,
-    border-color var(--animation-duration) linear,
-    color var(--animation-duration) linear,
-    box-shadow var(--animation-duration) linear,
-    transform var(--animation-duration) ease;
-}
-
-textarea {
-  transition:
-    background-color 0.1s linear,
-    border-color 0.1s linear,
-    color 0.1s linear,
-    box-shadow 0.1s linear,
-    transform 0.1s ease;
-  transition:
-    background-color var(--animation-duration) linear,
-    border-color var(--animation-duration) linear,
-    color var(--animation-duration) linear,
-    box-shadow var(--animation-duration) linear,
-    transform var(--animation-duration) ease;
-}
-
-h1 {
-  margin-top: 0;
-  font-size: 2.2em;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  margin-top: 24px;
-  margin-bottom: 12px;
-}
-
-h1 {
-  color: var(--text-bright);
-}
-
-h2 {
-  color: var(--text-bright);
-}
-
-h3 {
-  color: var(--text-bright);
-}
-
-h4 {
-  color: var(--text-bright);
-}
-
-h5 {
-  color: var(--text-bright);
-}
-
-h6 {
-  color: var(--text-bright);
-}
-
-strong {
-  color: var(--text-bright);
+  overflow-wrap: break-word;
 }
 
 h1,
@@ -185,21 +90,38 @@ th {
   font-weight: 600;
 }
 
-q::before {
-  content: none;
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+strong {
+  color: var(--text-bright);
 }
 
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-top: 24px;
+  margin-bottom: 12px;
+  text-wrap: balance;
+}
+
+h1 {
+  margin-top: 0;
+  font-size: 2.2em;
+}
+
+q::before,
 q::after {
   content: none;
 }
 
-blockquote {
-  margin: 1.5em 0;
-  border-left: 4px solid var(--focus);
-  padding: 0.5em 1em;
-  font-style: italic;
-}
-
+blockquote,
 q {
   margin: 1.5em 0;
   border-left: 4px solid var(--focus);
@@ -207,17 +129,14 @@ q {
   font-style: italic;
 }
 
-blockquote > footer {
-  border: 0;
-  font-style: normal;
-}
-
-blockquote cite {
-  font-style: normal;
-}
-
+blockquote > footer,
+blockquote cite,
 address {
   font-style: normal;
+}
+
+blockquote > footer {
+  border: 0;
 }
 
 a[href^="mailto\:"]::before {
@@ -232,15 +151,41 @@ a[href^="sms\:"]::before {
   content: "💬 ";
 }
 
+abbr[title] {
+  cursor: help;
+  text-decoration: underline dotted;
+}
+
 mark {
   border-radius: 2px;
   background-color: var(--highlight);
-  padding: 0 2px 0 2px;
+  padding: 0 2px;
 }
 
 a > code,
 a > strong {
   color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  transition:
+    background-color var(--animation-duration) linear,
+    border-color var(--animation-duration) linear,
+    color var(--animation-duration) linear,
+    box-shadow var(--animation-duration) linear,
+    transform var(--animation-duration) ease;
+  margin: 0 6px 6px 0;
+  outline: none;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--background);
+  padding: 10px;
+  color: var(--form-text);
+  font-size: inherit;
+  font-family: inherit;
 }
 
 button,
@@ -262,108 +207,6 @@ select {
 [type="checkbox"],
 [type="radio"] {
   display: initial;
-}
-
-input {
-  margin-right: 6px;
-  margin-bottom: 6px;
-  outline: none;
-  border: none;
-  border-radius: 6px;
-  background-color: var(--background);
-  padding: 10px;
-  color: var(--form-text);
-  font-size: inherit;
-  font-family: inherit;
-}
-
-button {
-  margin-right: 6px;
-  margin-bottom: 6px;
-  outline: none;
-  border: none;
-  border-radius: 6px;
-  background-color: var(--background);
-  padding: 10px;
-  color: var(--form-text);
-  font-size: inherit;
-  font-family: inherit;
-}
-
-textarea {
-  margin-right: 6px;
-  margin-bottom: 6px;
-  outline: none;
-  border: none;
-  border-radius: 6px;
-  background-color: var(--background);
-  padding: 10px;
-  color: var(--form-text);
-  font-size: inherit;
-  font-family: inherit;
-}
-
-select {
-  margin-right: 6px;
-  margin-bottom: 6px;
-  outline: none;
-  border: none;
-  border-radius: 6px;
-  background-color: var(--background);
-  padding: 10px;
-  color: var(--form-text);
-  font-size: inherit;
-  font-family: inherit;
-}
-
-button {
-  background-color: var(--button-base);
-  padding-right: 30px;
-  padding-left: 30px;
-}
-
-input[type="submit"] {
-  background-color: var(--button-base);
-  padding-right: 30px;
-  padding-left: 30px;
-}
-
-input[type="reset"] {
-  background-color: var(--button-base);
-  padding-right: 30px;
-  padding-left: 30px;
-}
-
-input[type="button"] {
-  background-color: var(--button-base);
-  padding-right: 30px;
-  padding-left: 30px;
-}
-
-button:hover {
-  background: var(--button-hover);
-}
-
-input[type="submit"]:hover {
-  background: var(--button-hover);
-}
-
-input[type="reset"]:hover {
-  background: var(--button-hover);
-}
-
-input[type="button"]:hover {
-  background: var(--button-hover);
-}
-
-input[type="color"] {
-  cursor: pointer;
-  padding: 8px;
-  min-height: 2rem;
-}
-
-input[type="checkbox"],
-input[type="radio"] {
   width: 1em;
   height: 1em;
 }
@@ -406,14 +249,31 @@ textarea:not([rows]) {
   min-height: 40px;
 }
 
+button,
+input[type="submit"],
+input[type="reset"],
+input[type="button"] {
+  background-color: var(--button-base);
+  padding-inline: 30px;
+}
+
+button:hover,
+input[type="submit"]:hover,
+input[type="reset"]:hover,
+input[type="button"]:hover {
+  background: var(--button-hover);
+}
+
+input[type="color"] {
+  cursor: pointer;
+  padding: 8px;
+  min-height: 2rem;
+}
+
 select {
   background: var(--background) var(--select-arrow) calc(100% - 12px) 50% / 12px
     no-repeat;
   padding-right: 35px;
-}
-
-select::-ms-expand {
-  display: none;
 }
 
 select[multiple] {
@@ -422,20 +282,16 @@ select[multiple] {
   overflow-y: auto;
 }
 
-input:focus {
+input:focus-visible,
+select:focus-visible,
+button:focus-visible,
+textarea:focus-visible {
   box-shadow: 0 0 0 2px var(--focus);
 }
 
-select:focus {
-  box-shadow: 0 0 0 2px var(--focus);
-}
-
-button:focus {
-  box-shadow: 0 0 0 2px var(--focus);
-}
-
-textarea:focus {
-  box-shadow: 0 0 0 2px var(--focus);
+a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 
 input[type="checkbox"]:active,
@@ -456,27 +312,13 @@ textarea:disabled {
   cursor: not-allowed;
 }
 
-::-moz-placeholder {
-  color: var(--form-placeholder);
-}
-
-:-ms-input-placeholder {
-  color: var(--form-placeholder);
-}
-
-::-ms-input-placeholder {
-  color: var(--form-placeholder);
-}
-
 ::placeholder {
   color: var(--form-placeholder);
 }
 
 fieldset {
-  margin: 0;
-  margin-bottom: 12px;
-  border: 1px #426331ab solid;
-  border: 1px var(--focus) solid;
+  margin: 0 0 12px;
+  border: 1px solid var(--focus);
   border-radius: 6px;
   padding: 10px;
 }
@@ -492,12 +334,7 @@ input[type="range"] {
   padding: 10px 0;
 }
 
-input[type="range"]:focus {
-  outline: none;
-}
-
 input[type="range"]::-webkit-slider-runnable-track {
-  -webkit-transition: 0.2s;
   transition: 0.2s;
   border-radius: 3px;
   background: var(--background);
@@ -522,7 +359,6 @@ input[type="range"]:focus::-webkit-slider-runnable-track {
 }
 
 input[type="range"]::-moz-range-track {
-  -moz-transition: 0.2s;
   transition: 0.2s;
   border-radius: 3px;
   background: var(--background);
@@ -540,49 +376,6 @@ input[type="range"]::-moz-range-thumb {
   height: 20px;
 }
 
-input[type="range"]::-ms-track {
-  border-width: 16px 0;
-  border-color: transparent;
-  background: transparent;
-  width: 100%;
-  height: 9.5px;
-  color: transparent;
-}
-
-input[type="range"]::-ms-fill-lower {
-  box-shadow:
-    1px 1px 1px #000,
-    0 0 1px #0d0d0d;
-  border-radius: 3px;
-  background: var(--background);
-}
-
-input[type="range"]::-ms-fill-upper {
-  box-shadow:
-    1px 1px 1px #000,
-    0 0 1px #0d0d0d;
-  border-radius: 3px;
-  background: var(--background);
-}
-
-input[type="range"]::-ms-thumb {
-  box-shadow:
-    1px 1px 1px #000,
-    0 0 1px #0d0d0d;
-  border-radius: 50%;
-  background: var(--border);
-  width: 20px;
-  height: 20px;
-}
-
-input[type="range"]:focus::-ms-fill-lower {
-  background: var(--background);
-}
-
-input[type="range"]:focus::-ms-fill-upper {
-  background: var(--background);
-}
-
 a {
   color: var(--links);
   text-decoration: none;
@@ -592,22 +385,8 @@ a:hover {
   text-decoration: underline;
 }
 
-code {
-  border-radius: 6px;
-  background: var(--background);
-  padding: 2.5px 5px;
-  color: var(--code);
-  font-size: 1em;
-}
-
-samp {
-  border-radius: 6px;
-  background: var(--background);
-  padding: 2.5px 5px;
-  color: var(--code);
-  font-size: 1em;
-}
-
+code,
+samp,
 time {
   border-radius: 6px;
   background: var(--background);
@@ -632,8 +411,17 @@ kbd {
   border: 1px solid var(--border);
   border-radius: 2px;
   background: var(--background);
-  padding: 2px 4px 2px 4px;
+  padding: 2px 4px;
   color: var(--text-main);
+}
+
+figure {
+  margin: 1.5em 0;
+}
+
+figcaption {
+  color: var(--text-muted);
+  font-size: 0.9em;
 }
 
 img,
@@ -660,10 +448,10 @@ table caption {
 
 td,
 th {
-  word-wrap: break-word;
   vertical-align: top;
   padding: 6px;
   text-align: left;
+  overflow-wrap: break-word;
 }
 
 thead {
@@ -777,13 +565,7 @@ dialog > header:first-child {
   text-align: center;
 }
 
-dialog::-webkit-backdrop {
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
-}
-
 dialog::backdrop {
-  -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
 }
 
@@ -795,6 +577,15 @@ footer {
 
 body > footer {
   margin-top: 40px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button,
+  input,
+  select,
+  textarea {
+    transition: none;
+  }
 }
 
 @media print {

@@ -21,8 +21,8 @@
   ],
   "scripts": {
     "build": "rimraf ./dist && npm run format && npm run buildDist && npm run copy && node ./comment.js",
-    "buildDist": "postcss ./src/*.css -u autoprefixer -u postcss-custom-properties -u cssnano --ext .min.css --map=false --dir ./dist",
-    "buildDocs": "rimraf ./docs/css && npm run format && postcss ./src/*.css -u autoprefixer -u postcss-custom-properties -u cssnano --ext .min.css --dir ./docs/css",
+    "buildDist": "postcss ./src/*.css -u autoprefixer -u cssnano --ext .min.css --no-map --dir ./dist",
+    "buildDocs": "rimraf ./docs/css && npm run format && postcss ./src/*.css -u autoprefixer -u cssnano --ext .min.css --no-map --dir ./docs/css",
     "copy": "cp ./src/*.css ./dist",
     "formatCss": "prettier --plugin prettier-plugin-css-order --write .",
     "formatJs": "prettier --write docs/scripts.js",
@@ -37,8 +37,8 @@
     "cssnano": "^6.0.1",
     "postcss": "^8.4.27",
     "postcss-cli": "^10.1.0",
-    "postcss-custom-properties": "^13.3.0",
     "prettier": "^3.0.0",
-    "prettier-plugin-css-order": "^1.3.1"
+    "prettier-plugin-css-order": "^2.2.0",
+    "rimraf": "^6.0.1"
   }
 }

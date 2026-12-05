@@ -66,7 +66,7 @@ Just stick this in your `<head>`:
 
 <br>
 
-A **preview** of the different themes is available [on the **demo page**](https://watercss.cedrik.dev/#installation)! ⚡
+A **preview** of the different themes is available [on the **demo page**](https://simpleaura.cedrik.dev/#installation)! ⚡
 
 #### How the "Automatic Theme" works
 
@@ -95,6 +95,7 @@ Do you want to make some adjustments or build your own theme completely differen
 - `--border`
 - `--code`
 - `--animation-duration`
+- `--button-base`
 - `--button-hover`
 - `--scrollbar-thumb`
 - `--scrollbar-thumb-hover`
@@ -142,10 +143,14 @@ If you want to change a value for dark or light mode only, use a media query lik
 
 ### Compiling your own theme
 
-If you are targeting browsers without support for CSS Custom Properties such as Internet Explorer, runtime theming is not an option. To apply your own theming, you'll need to make your changes in the source files themselves, then re-compile the CSS files. This works like the following:
+If you are targeting browsers without support for CSS Custom Properties such as Internet Explorer, runtime theming is not an option. You'll need to replace the `var()` references with concrete values in the source files, then re-compile the CSS files. This works like the following:
 
 - Clone the repository to your machine
 - Run `yarn` to install dependencies
 - Make the theming changes you want in `src/*.css`
 - Run `yarn build` to compile the CSS files
 - Use the compiled files in the `dist/` directory on your site
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for a list of notable changes.
