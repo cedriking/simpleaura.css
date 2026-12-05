@@ -16,6 +16,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `prefers-reduced-motion` support to disable transitions when requested.
 - `text-wrap: balance` for headings.
 - Styling for `abbr[title]`, `figure`, and `figcaption`.
+- `data-theme="light"` and `data-theme="dark"` support in the automatic build,
+  including scoped themes on any container. `data-theme="auto"` (or removing the
+  attribute) follows the system preference again.
 - Light and dark `theme-color` metadata for the demo page.
 - Proper `name`, `short_name`, and colors in `site.webmanifest`.
 - `CHANGELOG.md` and a link to it from the README.
@@ -29,10 +32,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Reduced minified CSS size by ~22–24% while adding features:
-  - `simpleaura.min.css`: 10.8 KB → 8.4 KB (gzip 3.7 KB → 2.6 KB)
-  - `light.min.css`: 10.0 KB → 7.7 KB (gzip 3.6 KB → 2.4 KB)
-  - `dark.min.css`: 10.2 KB → 7.7 KB (gzip 3.5 KB → 2.4 KB)
+- Reduced gzip size by ~30% while adding features:
+  - `simpleaura.min.css`: 10.8 KB → 9.9 KB raw (gzip 3.7 KB → 2.6 KB)
+  - `light.min.css`: 10.0 KB → 7.7 KB raw (gzip 3.6 KB → 2.4 KB)
+  - `dark.min.css`: 10.2 KB → 7.7 KB raw (gzip 3.5 KB → 2.4 KB)
 - Consolidated duplicate form-control, button, heading, and code rules.
 - Replaced the large select-arrow SVG with a compact equivalent.
 - Shortened the system font stack and removed `text-rendering`.

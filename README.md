@@ -74,6 +74,30 @@ The main `simpleaura.css` file automatically switches between light and dark mod
 
 If you want to avoid this behavior, use either `dark.css` or `light.css`.
 
+#### Manual theme switching
+
+The automatic theme also respects a `data-theme` attribute, so you can let users override the system preference without loading a different stylesheet. Set it on `<html>` (or on any container for a scoped theme):
+
+```html
+<html data-theme="dark">
+  <!-- dark theme, even if the system prefers light -->
+</html>
+```
+
+```html
+<html data-theme="light">
+  <!-- light theme, even if the system prefers dark -->
+</html>
+```
+
+Use `data-theme="auto"` (or remove the attribute) to follow the system preference again. You can also scope a theme to a single section:
+
+```html
+<section data-theme="light">
+  <!-- this section stays light inside a dark page -->
+</section>
+```
+
 #### Unminified builds
 
 All versions are also available as unminified stylesheets, which can be handy during development.  

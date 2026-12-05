@@ -30,7 +30,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     color-scheme: dark;
     --background-body: #1e2024;
     --background: #18191d;
@@ -55,6 +55,64 @@
     --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23efefef'/%3E%3C/svg%3E");
   }
 }
+
+[data-theme="light"] {
+  accent-color: var(--links);
+  color-scheme: light;
+  --background-body: #efede6;
+  --background: #dcd8cc;
+  --background-alt: #ebe9e4;
+  --selection: #b6b3ad;
+  --text-main: #47442f;
+  --text-bright: #262626;
+  --text-muted: #6d6963;
+  --links: #335a26;
+  --focus: #426331ab;
+  --border: #c9c6be;
+  --code: #262626;
+  --animation-duration: 0.1s;
+  --button-base: #bfbcb3;
+  --button-hover: #736f69;
+  --scrollbar-thumb: #aaa9a5;
+  --scrollbar-thumb-hover: var(--button-hover);
+  --form-placeholder: #5f5e58;
+  --form-text: #292919;
+  --variable: #5c8b32;
+  --highlight: #ff0;
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23161f27'/%3E%3C/svg%3E");
+}
+
+[data-theme="dark"] {
+  accent-color: var(--links);
+  color-scheme: dark;
+  --background-body: #1e2024;
+  --background: #18191d;
+  --background-alt: #25262b;
+  --selection: #3e4249;
+  --text-main: #cbcbcb;
+  --text-bright: #fff;
+  --text-muted: #94989c;
+  --links: #6bb8cc;
+  --focus: #6bb8ccab;
+  --border: #30323a;
+  --code: #ffbe85;
+  --animation-duration: 0.1s;
+  --button-base: #18191d;
+  --button-hover: #414248;
+  --scrollbar-thumb: #414248;
+  --scrollbar-thumb-hover: #52525a;
+  --form-placeholder: #a9a9a9;
+  --form-text: #fff;
+  --variable: #d941e2;
+  --highlight: #efdb43;
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23efefef'/%3E%3C/svg%3E");
+}
+
+[data-theme] {
+  background-color: var(--background-body);
+  color: var(--text-main);
+}
+
 html {
   scrollbar-color: var(--scrollbar-thumb) var(--background-body);
   scrollbar-width: thin;
